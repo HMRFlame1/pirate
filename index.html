@@ -1,0 +1,2061 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pirate Legends • Sea of Thieves</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&amp;family=IM+Fell+English+SC&amp;display=swap');
+        
+        body {
+            background: #0a0704;
+            font-family: 'IM Fell English SC', serif;
+        }
+        
+        .game-container {
+            max-width: 1800px;
+            margin: 0 auto;
+            box-shadow: 0 0 50px rgba(0,0,0,0.95);
+            border: 8px solid #3a2f1f;
+        }
+
+        .wooden-bg {
+            background-image: url('https://www.gamecircuit.co.uk/uploads/1/5/2/9/152994747/wooden_orig.png');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .panel {
+            background-image: url('https://www.gamecircuit.co.uk/uploads/1/5/2/9/152994747/text_orig.png'), linear-gradient(#1a140f, #0f0a05);
+            background-size: cover, cover;
+            background-blend-mode: multiply;
+            border: 5px solid #c9a26e;
+            box-shadow: 0 0 20px rgba(0,0,0,0.85), inset 0 0 30px rgba(201, 162, 110, 0.1);
+        }
+
+        #modal-content, .modal-content {
+            color: #d4af77;
+        }
+
+        .section-header {
+            background-image: url('https://www.gamecircuit.co.uk/uploads/1/5/2/9/152994747/text_orig.png'), linear-gradient(#3a2a1f, #2a2118);
+            background-size: cover, cover;
+            background-blend-mode: multiply;
+            border-bottom: 3px solid #c9a26e;
+            color: #d4af77;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.9);
+        }
+
+        .nav-tab {
+            background: linear-gradient(#3a2f1f, #2c2118);
+            border: 3px solid #d4af77;
+            color: #d4af77;
+            transition: all 0.2s ease;
+            font-weight: 700;
+            font-size: 13.5px;
+        }
+        
+        .nav-tab.active {
+            background: linear-gradient(#8b0000, #5c0000);
+            border-color: #ffcc66;
+            color: #ffcc66;
+            box-shadow: 0 0 12px rgba(139, 0, 0, 0.6);
+        }
+
+        .resource-item {
+            background-image: url('https://www.gamecircuit.co.uk/uploads/1/5/2/9/152994747/text_orig.png'), linear-gradient(#2a2118, #1a140f);
+            background-size: cover, cover;
+            background-blend-mode: multiply;
+            border: 3px solid #c9a26e;
+            padding: 6px 16px;
+            border-radius: 6px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.6);
+        }
+
+        .stat-bar {
+            background: #1a120b;
+            border: 2px solid #d4af77;
+            height: 18px;
+            border-radius: 9999px;
+            overflow: hidden;
+        }
+
+        .stat-fill {
+            height: 100%;
+            background: linear-gradient(to right, #4ade80, #22c55e);
+            transition: width 0.4s ease;
+        }
+
+        .map-container {
+            background-image: url('https://www.gamecircuit.co.uk/uploads/1/5/2/9/152994747/sea_orig.jpg');
+            background-size: cover;
+            background-position: center;
+            border: 6px solid #d4af77;
+            box-shadow: inset 0 0 80px rgba(0,0,0,0.65);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .map-element {
+            position: absolute;
+            transition: transform 0.2s ease;
+            filter: drop-shadow(4px 4px 8px rgba(0,0,0,0.85));
+        }
+
+        .island-label {
+            background: rgba(26, 18, 11, 0.92);
+            border: 2px solid #d4af77;
+            padding: 2px 10px;
+            font-size: 11px;
+            white-space: nowrap;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.8);
+        }
+
+        .ship-label {
+            background: rgba(139, 0, 0, 0.95);
+            border: 2px solid #ffcc66;
+            color: #ffcc66;
+            padding: 2px 8px;
+            font-size: 10px;
+            white-space: nowrap;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.9);
+        }
+
+        .game-button {
+            background: linear-gradient(#8b0000, #5c0000);
+            border: 3px solid #d4af77;
+            color: #ffcc66;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.9);
+            transition: all 0.1s ease;
+            font-family: 'IM Fell English SC', serif;
+            font-weight: 700;
+        }
+        
+        .game-button:hover {
+            background: linear-gradient(#a30000, #6b0000);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 18px rgba(139, 0, 0, 0.5);
+        }
+
+        .bottom-nav-item {
+            transition: all 0.2s ease;
+            font-size: 12px;
+        }
+        
+        .bottom-nav-item:hover {
+            background: rgba(212, 175, 119, 0.18);
+            transform: translateY(-3px);
+        }
+
+        .chat-message {
+            font-size: 12px;
+            line-height: 1.4;
+        }
+
+        .modal {
+            animation: fadeInScale 0.2s ease forwards;
+        }
+
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: scale(0.92); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .sea-ship {
+            filter: drop-shadow(4px 5px 7px rgba(0,0,0,0.75));
+        }
+
+        .stat-label {
+            font-size: 13px;
+            color: #d4af77;
+        }
+
+        .value {
+            font-weight: 700;
+            color: white;
+            font-size: 14px;
+        }
+
+        .left-sidebar {
+            width: 305px;
+        }
+
+        .right-sidebar {
+            width: 330px;
+        }
+    </style>
+</head>
+<body class="py-4 px-3 bg-[#0a0704]">
+    <div class="game-container mx-auto bg-[#1a120b] rounded-2xl overflow-hidden border-[8px] border-[#d4af77]">
+        
+        <!-- TOP HEADER BAR -->
+        <div class="wooden-bg h-[68px] flex items-center px-6 border-b-[6px] border-[#d4af77]">
+            <div class="flex items-center gap-x-4">
+                <div>
+                    <img src="https://www.gamecircuit.co.uk/uploads/1/5/2/9/152994747/f6900ec3-13b5-43e3-8f00-961d7da930ce_orig.png" 
+                         alt="Pirate Legends Logo" class="h-[50px] w-auto drop-shadow-[0_3px_6px_rgba(0,0,0,0.7)]">
+                </div>
+            </div>
+
+            <!-- RESOURCES -->
+            <div class="flex-1 flex justify-center items-center gap-x-2 ml-4">
+                <div class="resource-item flex items-center gap-x-2 px-4 py-1.5">
+                    <i class="fas fa-coins text-yellow-400 text-xl"></i>
+                    <span id="res-gold" class="font-bold text-white text-[16px]">680</span>
+                </div>
+                <div class="resource-item flex items-center gap-x-2 px-4 py-1.5">
+                    <img src="https://www.gamecircuit.co.uk/uploads/1/5/2/9/152994747/e00c49d6-2431-43f8-add3-92af69e0e46a_orig.png" class="w-5 h-5" alt="Wood">
+                    <span id="res-wood" class="font-bold text-white text-[16px]">240</span>
+                </div>
+                <div class="resource-item flex items-center gap-x-2 px-4 py-1.5">
+                    <img src="https://www.gamecircuit.co.uk/uploads/1/5/2/9/152994747/rum_orig.png" class="w-6 h-6" alt="Rum">
+                    <span id="res-rum" class="font-bold text-white text-[16px]">95</span>
+                </div>
+                <div class="resource-item flex items-center gap-x-2 px-4 py-1.5">
+                    <img src="https://www.gamecircuit.co.uk/uploads/1/5/2/9/152994747/sukllaf_orig.png" class="w-6 h-6" alt="Kills">
+                    <span id="res-kills" class="font-bold text-white text-[16px]">3</span>
+                </div>
+                <div class="resource-item flex items-center gap-x-2 px-4 py-1.5">
+                    <img src="https://www.gamecircuit.co.uk/uploads/1/5/2/9/152994747/ruby_orig.png" class="w-6 h-6" alt="Gems">
+                    <span id="res-gems" class="font-bold text-white text-[16px]">12</span>
+                </div>
+            </div>
+
+            <!-- TOP RIGHT BUTTONS -->
+            <div class="flex items-center gap-x-2">
+                <button onclick="showRanking()" class="flex items-center gap-x-2 px-5 py-2 text-sm bg-[#2c2118] hover:bg-[#3a2f1f] border border-[#d4af77] text-[#d4af77] rounded-lg transition-all active:scale-[0.985]">
+                    <i class="fas fa-trophy"></i>
+                    <span class="hidden xl:inline font-bold">Ranking</span>
+                </button>
+                
+                <button onclick="showInbox()" class="flex items-center gap-x-2 px-5 py-2 text-sm bg-[#2c2118] hover:bg-[#3a2f1f] border border-[#d4af77] text-[#d4af77] rounded-lg transition-all active:scale-[0.985] relative">
+                    <img src="https://www.gamecircuit.co.uk/uploads/1/5/2/9/152994747/mail_orig.png" class="w-5 h-5" alt="Mail">
+                    <span class="hidden xl:inline font-bold">Inbox</span>
+                    <span id="inbox-badge" class="absolute -top-1 -right-1 bg-red-600 text-white text-[10px] w-4 h-4 flex items-center justify-center rounded-full font-bold">3</span>
+                </button>
+                
+                <button onclick="showAlliance()" class="flex items-center gap-x-2 px-5 py-2 text-sm bg-[#2c2118] hover:bg-[#3a2f1f] border border-[#d4af77] text-[#d4af77] rounded-lg transition-all active:scale-[0.985]">
+                    <img src="https://www.gamecircuit.co.uk/uploads/1/5/2/9/152994747/spike_orig.png" class="w-5 h-5" alt="Alliance">
+                    <span class="hidden xl:inline font-bold">Alliance</span>
+                </button>
+                
+                <button onclick="showHelp()" class="flex items-center gap-x-2 px-5 py-2 text-sm bg-[#2c2118] hover:bg-[#3a2f1f] border border-[#d4af77] text-[#d4af77] rounded-lg transition-all active:scale-[0.985]">
+                    <img src="https://www.gamecircuit.co.uk/uploads/1/5/2/9/152994747/question_orig.png" class="w-5 h-5" alt="Help">
+                    <span class="hidden xl:inline font-bold">Help</span>
+                </button>
+                
+                <button onclick="showSettings()" class="flex items-center gap-x-2 px-5 py-2 text-sm bg-[#2c2118] hover:bg-[#3a2f1f] border border-[#d4af77] text-[#d4af77] rounded-lg transition-all active:scale-[0.985]">
+                    <img src="https://www.gamecircuit.co.uk/uploads/1/5/2/9/152994747/cohg_orig.png" class="w-5 h-5" alt="Settings">
+                    <span class="hidden xl:inline font-bold">Settings</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- TOP NAVIGATION TABS -->
+        <div class="bg-[#2c2118] px-4 py-2 flex items-center gap-x-1 border-b-[6px] border-[#d4af77]">
+            <div onclick="switchTab(this, 'port')" class="nav-tab flex items-center gap-x-2 px-6 py-2 rounded-xl cursor-pointer">
+                <img src="https://www.gamecircuit.co.uk/uploads/1/5/2/9/152994747/note_orig.png" class="w-5 h-5" alt="Port">
+                <span>PORT</span>
+            </div>
+            <div onclick="switchTab(this, 'map')" class="nav-tab active flex items-center gap-x-2 px-6 py-2 rounded-xl cursor-pointer">
+                <img src="https://www.gamecircuit.co.uk/uploads/1/5/2/9/152994747/compass_orig.png" class="w-5 h-5" alt="Map">
+                <span>MAP</span>
+            </div>
+            <div onclick="switchTab(this, 'shop')" class="nav-tab flex items-center gap-x-2 px-6 py-2 rounded-xl cursor-pointer">
+                <img src="https://www.gamecircuit.co.uk/uploads/1/5/2/9/152994747/chest1_orig.png" class="w-5 h-5" alt="Shop">
+                <span>SHOP</span>
+            </div>
+            <div onclick="switchTab(this, 'quests')" class="nav-tab flex items-center gap-x-2 px-6 py-2 rounded-xl cursor-pointer">
+                <img src="https://www.gamecircuit.co.uk/uploads/1/5/2/9/152994747/sign2_orig.png" class="w-5 h-5" alt="Quests">
+                <span>QUESTS</span>
+            </div>
+            <div onclick="switchTab(this, 'shipyard')" class="nav-tab flex items-center gap-x-2 px-6 py-2 rounded-xl cursor-pointer">
+                <i class="fas fa-ship text-lg"></i>
+                <span>SHIPYARD</span>
+            </div>
+            <div onclick="switchTab(this, 'inventory')" class="nav-tab flex items-center gap-x-2 px-6 py-2 rounded-xl cursor-pointer">
+                <img src="https://www.gamecircuit.co.uk/uploads/1/5/2/9/152994747/chest1_orig.png" class="w-5 h-5" alt="Inventory">
+                <span>INVENTORY</span>
+            </div>
+            <div onclick="switchTab(this, 'alliance')" class="nav-tab flex items-center gap-x-2 px-6 py-2 rounded-xl cursor-pointer">
+                <img src="https://www.gamecircuit.co.uk/uploads/1/5/2/9/152994747/spike_orig.png" class="w-5 h-5" alt="Alliance">
+                <span>ALLIANCE</span>
+            </div>
+        </div>
+
+        <!-- MAIN CONTENT -->
+        <div class="flex h-[640px]">
+            
+            <!-- LEFT SIDEBAR -->
+            <div class="left-sidebar bg-[#1a120b] border-r-[6px] border-[#d4af77] flex flex-col flex-shrink-0">
+                
+                <!-- PLAYER INFO -->
+                <div class="p-4 border-b border-[#d4af77]/40">
+                    <div class="flex gap-3.5">
+                        <div class="w-[68px] h-[68px] rounded-xl overflow-hidden border-[4px] border-[#d4af77] flex-shrink-0 bg-[#2c2118]">
+                            <img src="https://www.gamecircuit.co.uk/uploads/1/5/2/9/152994747/ship1_orig.jpg" class="w-full h-full object-cover" alt="Captain">
+                        </div>
+                        
+                        <div class="flex-1 min-w-0 pt-1">
+                            <div class="flex items-center gap-x-2">
+                                <div>
+                                    <div class="font-bold text-[#d4af77] text-2xl leading-none" id="player-name">Blackstorm</div>
+                                    <div class="text-[#8B4513] text-sm">Sea Wolf</div>
+                                </div>
+                                <div onclick="levelUp()" class="ml-auto bg-[#8b0000] text-white text-xs font-bold px-3 py-0.5 rounded flex items-center justify-center border border-[#d4af77] cursor-pointer hover:bg-red-700" id="player-level">
+                                    2
+                                </div>
+                            </div>
+                            
+                            <!-- XP Bar -->
+                            <div class="mt-2">
+                                <div class="flex justify-between text-[10.5px] text-[#d4af77]/80 mb-0.5">
+                                    <span id="xp-text">180 / 800</span>
+                                </div>
+                                <div class="stat-bar w-full">
+                                    <div class="stat-fill" id="xp-bar" style="width: 22.5%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-3 flex items-center gap-x-2">
+                        <div onclick="upgradeVIP()" class="flex items-center bg-[#2c2118] border border-[#d4af77] rounded px-3 py-1 text-xs cursor-pointer hover:bg-[#3a2f1f]">
+                            <img src="https://www.gamecircuit.co.uk/uploads/1/5/2/9/152994747/vip_orig.png" class="w-4 h-4 mr-1.5" alt="VIP">
+                            <span class="font-bold text-[#d4af77]">VIP Level <span id="vip-level" class="text-white">1</span></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STATS -->
+                <div class="p-4 space-y-2.5 text-sm border-b border-[#d4af77]/40">
+                    <div class="flex justify-between items-center">
+                        <div class="flex items-center gap-x-2 stat-label"><i class="fas fa-users w-4"></i> <span>Crew</span></div>
+                        <span class="value" id="stat-crew">12 / 25</span>
+                    </div>
+                    
+                    <div class="flex justify-between items-center">
+                        <div class="flex items-center gap-x-2 stat-label"><i class="fas fa-ship w-4"></i> <span>Ships</span></div>
+                        <span class="value" id="stat-ships">1 / 2</span>
+                    </div>
+                    
+                    <div class="flex justify-between items-center">
+                        <div class="flex items-center gap-x-2 stat-label">
+                            <img src="https://www.gamecircuit.co.uk/uploads/1/5/2/9/152994747/cannon_orig.png" class="w-4 h-4" alt="Cannons">
+                            <span>Cannons</span>
+                        </div>
+                        <span class="value" id="stat-cannons">3 / 6</span>
+                    </div>
+                    
+                    <!-- Rum -->
+                    <div>
+                        <div class="flex justify-between items-center text-xs mb-1">
+                            <div class="flex items-center gap-x-2 stat-label">
+                                <img src="https://www.gamecircuit.co.uk/uploads/1/5/2/9/152994747/rum_orig.png" class="w-4 h-4">
+                                <span>Rum</span>
+                            </div>
+                            <span class="value" id="stat-rum">52%</span>
+                        </div>
+                        <div class="stat-bar"><div class="stat-fill bg-gradient-to-r from-amber-500 to-yellow-600" id="rum-bar" style="width: 52%"></div></div>
+                    </div>
+                    
+                    <!-- Morale -->
+                    <div>
+                        <div class="flex justify-between items-center text-xs mb-1">
+                            <div class="flex items-center gap-x-2 stat-label">
+                                <i class="fas fa-heart text-red-400"></i>
+                                <span>Morale</span>
+                            </div>
+                            <span class="value" id="stat-morale">68%</span>
+                        </div>
+                        <div class="stat-bar"><div class="stat-fill bg-gradient-to-r from-red-500 to-pink-500" id="morale-bar" style="width: 68%"></div></div>
+                    </div>
+                </div>
+
+                <!-- BUILDING QUEUE -->
+                <div class="p-4 flex-1">
+                    <div class="section-header text-xs font-bold px-3 py-1.5 flex items-center justify-between rounded-t" style="background: linear-gradient(#1e3a5f, #0f1f33); border-bottom: 3px solid #3b82f6;">
+                        <span style="color: #60a5fa;">BUILDING QUEUE</span>
+                    </div>
+                    
+                    <div class="mt-2.5 space-y-2 text-xs" id="building-queue">
+                        <!-- Populated by JS -->
+                    </div>
+                    
+                    <button onclick="addBuildingSlot()" class="mt-3 w-full text-xs py-1.5 flex items-center justify-center gap-x-1 text-[#d4af77] hover:text-white border border-[#d4af77]/40 hover:bg-[#2c2118] rounded">
+                        <i class="fas fa-plus text-xs"></i> <span>Add Building Slot</span>
+                    </button>
+                </div>
+
+                <!-- CHAT -->
+                <div class="border-t-[6px] border-[#d4af77] bg-[#1a120b]">
+                    <div class="flex text-xs border-b border-[#d4af77]/40">
+                        <div onclick="switchChatTab(this, 'global')" class="flex-1 text-center py-1.5 bg-[#8b0000] text-white font-bold cursor-pointer">GLOBAL</div>
+                        <div onclick="switchChatTab(this, 'alliance')" class="flex-1 text-center py-1.5 hover:bg-[#2c2118] text-[#d4af77] font-bold cursor-pointer">ALLIANCE</div>
+                        <div onclick="switchChatTab(this, 'private')" class="flex-1 text-center py-1.5 hover:bg-[#2c2118] text-[#d4af77] font-bold cursor-pointer">PRIVATE</div>
+                    </div>
+                    
+                    <div id="chat-messages" class="h-[125px] overflow-y-auto p-3 text-xs space-y-1 bg-[#0f0a05]"></div>
+                    
+                    <div class="p-2.5 flex gap-1 border-t border-[#d4af77]/30">
+                        <input id="chat-input" type="text" placeholder="Enter message..." 
+                               class="flex-1 bg-[#2c2118] border border-[#d4af77]/60 text-xs px-3 py-1.5 text-white placeholder:text-[#d4af77]/50 focus:outline-none"
+                               onkeypress="if(event.key === 'Enter') sendChatMessage()">
+                        <button onclick="sendChatMessage()" class="px-4 bg-[#8b0000] hover:bg-red-700 text-white text-xs font-bold rounded">Send</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CENTRAL MAP -->
+            <div class="flex-1 relative map-container" id="map-area">
+                
+                <!-- Map Header -->
+                <div class="absolute top-4 left-1/2 -translate-x-1/2 z-30 bg-[#1a120b]/95 border-2 border-[#d4af77] px-5 py-1.5 flex items-center gap-x-4 rounded-xl">
+                    <div class="text-[#d4af77] text-sm font-bold">X: 242 &nbsp; Y: 186</div>
+                    <div class="h-3.5 w-px bg-[#d4af77]/50"></div>
+                    <div onclick="travelBetweenSeas()" class="flex items-center gap-x-2 text-[#d4af77] cursor-pointer hover:text-[#ffcc66] transition-colors">
+                        <span class="font-bold" id="current-sea-name">North Sea</span>
+                        <i class="fas fa-ship text-xs"></i>
+                        <span class="text-xs bg-[#d4af77]/20 px-1.5 py-px rounded">TRAVEL</span>
+                    </div>
+                </div>
+
+                <!-- LOCATIONS -->
+                <div class="map-element" style="left: 12%; top: 16%;">
+                    <div class="relative text-center">
+                        <img src="https://www.gamecircuit.co.uk/uploads/1/5/2/9/152994747/redflag_orig.png" class="w-10 h-10 mx-auto" alt="Red Flag">
+                        <div class="island-label mx-auto mt-1 text-center text-white text-[10.5px] font-bold">
+                            Fort Redgrave<br><span class="text-emerald-400">(Lv. 20)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="map-element" style="left: 60%; top: 20%;" id="merchant-fleet" onclick="selectTarget(this)">
+                    <div class="relative text-center">
+                        <div class="red-circle absolute" style="width: 98px; height: 98px; left: -18px; top: -12px; border: 4px dashed #ef4444; border-radius: 9999px; box-shadow: 0 0 16px rgba(239, 68, 68, 0.6);"></div>
+                        <img src="https://www.gamecircuit.co.uk/uploads/1/5/2/9/152994747/greenflag1_orig.png" class="w-10 h-10 mx-auto" alt="Green Flag">
+                        <div class="island-label mx-auto mt-1 text-center text-white text-[10.5px] font-bold bg-[#166534]">
+                            Merchant Fleet<br><span class="text-emerald-400">(Lv. 24)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="map-element" style="left: 72%; top: 52%;">
+                    <div class="relative text-center">
+                        <img src="https://www.gamecircuit.co.uk/uploads/1/5/2/9/152994747/blueflag12_orig.png" class="w-9 h-9 mx-auto" alt="Blue Flag">
+                        <div class="island-label mx-auto mt-1 text-center text-white text-[10.5px] font-bold">
+                            Port Royal<br><span class="text-emerald-400">(Lv. 18)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="map-element" style="left: 56%; top: 68%;">
+                    <div class="relative text-center">
+                        <i class="fas fa-skull text-[34px] text-[#d4af77]"></i>
+                        <div class="island-label mx-auto mt-1 text-center text-white text-[10.5px] font-bold">Smuggler's Cove</div>
+                    </div>
+                </div>
+
+                <!-- PLAYER SHIP -->
+                <div class="map-element" style="left: 36%; top: 58%;" id="player-ship">
+                    <div class="relative flex flex-col items-center">
+                        <img src="https://www.gamecircuit.co.uk/uploads/1/5/2/9/152994747/seaship1_orig.png" class="w-[72px] sea-ship" alt="Your Ship">
+                        <div class="ship-label mt-1.5 flex items-center gap-x-1 px-2.5">
+                            <span class="font-bold" id="map-ship-name">Blackstorm</span>
+                            <span class="bg-emerald-600 text-[9.5px] px-1.5" id="ship-level">2</span>
+                        </div>
+                        <div class="w-[72px] h-1.5 bg-black border border-[#d4af77] mt-1">
+                            <div class="h-full bg-emerald-500" id="ship-health" style="width: 68%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Other ships -->
+                <div class="map-element" style="left: 46%; top: 13%;">
+                    <img src="https://www.gamecircuit.co.uk/uploads/1/5/2/9/152994747/seaship2_orig.png" class="w-12 sea-ship" alt="Ship">
+                </div>
+                <div class="map-element" style="left: 78%; top: 33%;">
+                    <img src="https://www.gamecircuit.co.uk/uploads/1/5/2/9/152994747/small_orig.jpg" class="w-10 sea-ship" alt="Ship">
+                </div>
+
+                <!-- Green Dotted Line -->
+                <svg class="absolute top-0 left-0 w-full h-full pointer-events-none z-10" style="z-index: 8;">
+                    <line x1="40%" y1="64%" x2="62%" y2="26%" stroke="#4ade80" stroke-width="3.5" stroke-dasharray="8,6" stroke-opacity="0.85"/>
+                </svg>
+
+                <!-- SAIL BUTTON -->
+                <div class="absolute bottom-6 left-1/2 -translate-x-1/2 z-40">
+                    <button onclick="sailAction()" class="game-button text-xl font-bold px-14 py-3 rounded-2xl shadow-2xl flex items-center gap-x-3 border-4 border-[#ffcc66]">
+                        <i class="fas fa-sailboat text-2xl"></i>
+                        <div class="text-left leading-none">
+                            <div>SAIL</div>
+                            <div class="text-xs -mt-0.5 opacity-90" id="energy-text">Energy: 12 / 100</div>
+                        </div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- RIGHT SIDEBAR -->
+            <div class="right-sidebar bg-[#1a120b] border-l-[6px] border-[#d4af77] flex flex-col flex-shrink-0 overflow-hidden">
+                
+                <!-- MERCHANT FLEET PANEL -->
+                <div class="panel m-3 flex-1 flex flex-col" id="merchant-panel">
+                    <div class="section-header px-4 py-2.5 flex items-center justify-between">
+                        <span class="font-bold tracking-wider">MERCHANT FLEET</span>
+                    </div>
+                    
+                    <div class="p-4 flex-1 flex flex-col">
+                        <div class="flex justify-center mb-2">
+                            <img src="https://www.gamecircuit.co.uk/uploads/1/5/2/9/152994747/ship44_orig.jpg" class="fleet-ship w-40 h-28 object-contain rounded border-[3px] border-[#d4af77]" alt="Merchant Ship">
+                        </div>
+                        
+                        <div class="text-center mb-3">
+                            <div class="text-xl font-bold text-[#d4af77]">Level: <span class="text-white">24</span></div>
+                            <div class="text-sm text-emerald-400">Distance: 12.4</div>
+                        </div>
+                        
+                        <div class="text-xs mb-1.5 text-[#d4af77] font-bold">Potential Loot:</div>
+                        
+                        <div class="grid grid-cols-2 gap-1.5 text-xs mb-4" id="loot-list">
+                            <!-- Populated dynamically -->
+                        </div>
+                        
+                        <div class="mt-auto space-y-2.5">
+                            <button onclick="confirmAttack()" class="game-button w-full py-3 text-lg font-bold tracking-wider flex items-center justify-center gap-x-2">
+                                <i class="fas fa-crosshairs"></i> <span>ATTACK</span>
+                            </button>
+                            <button onclick="scoutTarget()" class="w-full py-2.5 text-sm font-bold border-2 border-[#d4af77] text-[#d4af77] hover:bg-[#2c2118] flex items-center justify-center gap-x-2">
+                                <i class="fas fa-binoculars"></i> <span>SCOUT</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- EVENTS + DAILY -->
+                <div class="mx-3 mb-2 grid grid-cols-2 gap-2 text-xs">
+                    <div class="panel text-xs">
+                        <div class="section-header px-3 py-1.5 text-xs font-bold flex items-center justify-between">
+                            <span>EVENTS</span>
+                        </div>
+                        <div class="p-3 space-y-2 text-sm">
+                            <div class="flex justify-between items-center">
+                                <div class="flex items-center gap-x-2 stat-label">
+                                    <i class="fas fa-gem text-purple-400 w-4"></i> 
+                                    <span>Double Loot</span>
+                                </div>
+                                <span class="value text-emerald-400 text-xs">23h 41m</span>
+                            </div>
+                            
+                            <div class="flex justify-between items-center">
+                                <div class="flex items-center gap-x-2 stat-label">
+                                    <i class="fas fa-treasure-chest text-yellow-400 w-4"></i> 
+                                    <span>Alliance Hunt</span>
+                                </div>
+                                <span class="value text-emerald-400 text-xs">04:11:22</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="panel text-xs">
+                        <div class="section-header px-3 py-1.5 text-xs font-bold flex items-center justify-between">
+                            <span>DAILY REWARDS</span>
+                        </div>
+                        <div class="p-3 flex flex-col items-center">
+                            <img src="https://www.gamecircuit.co.uk/uploads/1/5/2/9/152994747/chest1_orig.png" class="w-12 h-12 mb-1.5" alt="Chest">
+                            <button onclick="claimDailyReward()" class="game-button text-xs px-7 py-1.5 w-full">CLAIM</button>
+                            <div class="text-xs text-center mt-1.5 text-emerald-400">Resets tomorrow at midnight</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- BOTTOM NAV -->
+        <div class="bg-[#2c2118] border-t-[6px] border-[#d4af77] px-3 py-2 flex justify-around text-xs">
+            <div onclick="goToTavern()" class="bottom-nav-item flex flex-col items-center px-6 py-1.5 cursor-pointer text-[#d4af77]">
+                <i class="fas fa-beer text-xl mb-0.5"></i><span class="font-bold">TAVERN</span>
+            </div>
+            <div onclick="goToMarket()" class="bottom-nav-item flex flex-col items-center px-6 py-1.5 cursor-pointer text-[#d4af77]">
+                <i class="fas fa-store text-xl mb-0.5"></i><span class="font-bold">MARKET</span>
+            </div>
+            <div onclick="goToBlacksmith()" class="bottom-nav-item flex flex-col items-center px-6 py-1.5 cursor-pointer text-[#d4af77]">
+                <img src="https://www.gamecircuit.co.uk/uploads/1/5/2/9/152994747/swqords_orig.png" class="w-6 h-6 mb-0.5" alt="Blacksmith">
+                <span class="font-bold">BLACKSMITH</span>
+            </div>
+            <div onclick="goToAbilities()" class="bottom-nav-item flex flex-col items-center px-6 py-1.5 cursor-pointer text-[#d4af77]">
+                <i class="fas fa-magic text-xl mb-0.5"></i><span class="font-bold">ABILITIES</span>
+            </div>
+            <div onclick="goToCrew()" class="bottom-nav-item flex flex-col items-center px-6 py-1.5 cursor-pointer text-[#d4af77]">
+                <i class="fas fa-users text-xl mb-0.5"></i><span class="font-bold">CREW</span>
+            </div>
+            <div onclick="goToAchievements()" class="bottom-nav-item flex flex-col items-center px-6 py-1.5 cursor-pointer text-[#d4af77]">
+                <i class="fas fa-trophy text-xl mb-0.5"></i><span class="font-bold">ACHIEVEMENTS</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODALS -->
+    <div id="modal" onclick="if (event.target.id === 'modal') hideModal()" class="hidden fixed inset-0 bg-black/75 flex items-center justify-center z-[60]">
+        <div onclick="event.stopImmediatePropagation()" class="modal panel max-w-[460px] w-full mx-4 rounded-2xl overflow-hidden" id="modal-content">
+            <!-- Dynamic content injected by JS -->
+        </div>
+    </div>
+
+    <script>
+        // ==================== GAME STATE (STARTING FROM SCRATCH) ====================
+        let gameState = {
+            level: 2,
+            xp: 180,
+            xpToLevel: 800,
+            gold: 680,
+            wood: 240,
+            rum: 95,
+            kills: 3,
+            gems: 12,
+            crew: 12,
+            maxCrew: 25,
+            ships: 1,
+            maxShips: 2,
+            cannons: 3,
+            maxCannons: 6,
+            rumPercent: 52,
+            morale: 68,
+            energy: 12,
+            vip: 1,
+            difficulty: "normal",
+            captainName: "Blackstorm",
+            shipName: "The Sea Wolf",
+            currentSea: "north", // 'north' or 'southern'
+            buildingQueue: [
+                { name: "Shipyard", level: 2, time: "04:12:00" }
+            ],
+            lastDailyClaim: null,
+            achievements: [],
+            inventory: []
+        };
+
+        function saveGame() {
+            localStorage.setItem('pirateLegendsSave', JSON.stringify(gameState));
+        }
+
+        function getDefaultGameState() {
+            return {
+                level: 2,
+                xp: 180,
+                xpToLevel: 800,
+                gold: 680,
+                wood: 240,
+                rum: 95,
+                kills: 3,
+                gems: 12,
+                crew: 12,
+                maxCrew: 25,
+                ships: 1,
+                maxShips: 2,
+                cannons: 3,
+                maxCannons: 6,
+                rumPercent: 52,
+                morale: 68,
+                energy: 12,
+                vip: 1,
+                difficulty: "normal",
+                captainName: "Blackstorm",
+                shipName: "The Sea Wolf",
+                currentSea: "north",
+                buildingQueue: [],
+                lastDailyClaim: null,
+                achievements: [],
+                inventory: []
+            };
+        }
+
+        function loadGame() {
+            const saved = localStorage.getItem('pirateLegendsSave');
+            const defaults = getDefaultGameState();
+            
+            if (saved) {
+                try {
+                    const loaded = JSON.parse(saved);
+                    // Merge loaded data over defaults (preserves new keys)
+                    gameState = { ...defaults, ...loaded };
+                    
+                    // Ensure critical numeric values are valid
+                    if (typeof gameState.ships !== 'number' || isNaN(gameState.ships)) gameState.ships = defaults.ships;
+                    if (typeof gameState.maxShips !== 'number' || isNaN(gameState.maxShips)) gameState.maxShips = defaults.maxShips;
+                    if (typeof gameState.crew !== 'number' || isNaN(gameState.crew)) gameState.crew = defaults.crew;
+                    if (typeof gameState.maxCrew !== 'number' || isNaN(gameState.maxCrew)) gameState.maxCrew = defaults.maxCrew;
+                    if (typeof gameState.cannons !== 'number' || isNaN(gameState.cannons)) gameState.cannons = defaults.cannons;
+                    if (typeof gameState.maxCannons !== 'number' || isNaN(gameState.maxCannons)) gameState.maxCannons = defaults.maxCannons;
+                    if (typeof gameState.rumPercent !== 'number' || isNaN(gameState.rumPercent)) gameState.rumPercent = defaults.rumPercent;
+                    if (typeof gameState.morale !== 'number' || isNaN(gameState.morale)) gameState.morale = defaults.morale;
+                    if (typeof gameState.energy !== 'number' || isNaN(gameState.energy)) gameState.energy = defaults.energy;
+                    
+                } catch (e) {
+                    console.warn('Corrupted save, resetting to defaults');
+                    gameState = defaults;
+                }
+            } else {
+                gameState = defaults;
+            }
+        }
+
+        // ==================== UI UPDATE ====================
+        function updateUI() {
+            document.getElementById('res-gold').textContent = gameState.gold.toLocaleString();
+            document.getElementById('res-wood').textContent = gameState.wood.toLocaleString();
+            document.getElementById('res-rum').textContent = gameState.rum.toLocaleString();
+            document.getElementById('res-kills').textContent = gameState.kills;
+            document.getElementById('res-gems').textContent = gameState.gems;
+
+            document.getElementById('player-level').textContent = gameState.level;
+            document.getElementById('ship-level').textContent = gameState.level;
+            document.getElementById('vip-level').textContent = gameState.vip;
+
+            // Update custom names
+            const playerNameEl = document.getElementById('player-name');
+            if (playerNameEl) playerNameEl.textContent = gameState.captainName || "Blackstorm";
+
+            const mapShipNameEl = document.getElementById('map-ship-name');
+            if (mapShipNameEl) mapShipNameEl.textContent = gameState.captainName || "Blackstorm";
+
+            const shipLevelEl = document.getElementById('ship-level');
+            if (shipLevelEl) shipLevelEl.textContent = gameState.level;
+
+            document.getElementById('xp-text').textContent = `${gameState.xp} / ${gameState.xpToLevel}`;
+            const xpPercent = Math.min(100, Math.floor((gameState.xp / gameState.xpToLevel) * 100));
+            document.getElementById('xp-bar').style.width = xpPercent + '%';
+
+            document.getElementById('stat-crew').textContent = `${gameState.crew} / ${gameState.maxCrew}`;
+            document.getElementById('stat-ships').textContent = `${gameState.ships} / ${gameState.maxShips}`;
+            document.getElementById('stat-cannons').textContent = `${gameState.cannons} / ${gameState.maxCannons}`;
+            document.getElementById('stat-rum').textContent = gameState.rumPercent + '%';
+            document.getElementById('stat-morale').textContent = gameState.morale + '%';
+
+            document.getElementById('rum-bar').style.width = gameState.rumPercent + '%';
+            document.getElementById('morale-bar').style.width = gameState.morale + '%';
+
+            document.getElementById('energy-text').textContent = `Energy: ${gameState.energy} / 100`;
+
+            renderBuildingQueue();
+            renderLootList();
+            updateSeaDisplay();
+            saveGame();
+        }
+
+        function renderBuildingQueue() {
+            const container = document.getElementById('building-queue');
+            container.innerHTML = '';
+
+            gameState.buildingQueue.forEach((item, index) => {
+                const div = document.createElement('div');
+                div.className = 'bg-[#2c2118] border border-[#d4af77]/60 p-2.5 rounded text-xs';
+                div.innerHTML = `
+                    <div class="flex items-center gap-x-3">
+                        <div class="flex-1">
+                            <div>
+                                <span class="inline-block bg-[#1e40af] text-white text-[10px] font-bold px-2 py-0.5 rounded">${item.name} Lv.${item.level}</span>
+                            </div>
+                            <div class="text-emerald-400 text-[10.5px] mt-1">${item.time}</div>
+                        </div>
+                        <button onclick="speedUpBuilding(${index}, this)" class="text-[10.5px] px-3 py-1 bg-[#8b0000] hover:bg-red-700 text-white rounded border border-[#d4af77]/70 font-bold">Speed Up</button>
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function renderLootList() {
+            const container = document.getElementById('loot-list');
+            container.innerHTML = `
+                <div class="flex justify-between items-center bg-[#2c2118] border border-[#d4af77]/40 px-3 py-2 rounded">
+                    <div class="flex items-center gap-x-2 stat-label">
+                        <i class="fas fa-coins text-yellow-400 w-4"></i> 
+                        <span>Gold</span>
+                    </div>
+                    <span class="value">4,200</span>
+                </div>
+                
+                <div class="flex justify-between items-center bg-[#2c2118] border border-[#d4af77]/40 px-3 py-2 rounded">
+                    <div class="flex items-center gap-x-2 stat-label">
+                        <img src="https://www.gamecircuit.co.uk/uploads/1/5/2/9/152994747/e00c49d6-2431-43f8-add3-92af69e0e46a_orig.png" class="w-4 h-4" alt="Wood">
+                        <span>Wood</span>
+                    </div>
+                    <span class="value">1,850</span>
+                </div>
+                
+                <div class="flex justify-between items-center bg-[#2c2118] border border-[#d4af77]/40 px-3 py-2 rounded">
+                    <div class="flex items-center gap-x-2 stat-label">
+                        <img src="https://www.gamecircuit.co.uk/uploads/1/5/2/9/152994747/rum_orig.png" class="w-4 h-4" alt="Rum">
+                        <span>Rum</span>
+                    </div>
+                    <span class="value">920</span>
+                </div>
+                
+                <div class="flex justify-between items-center bg-[#2c2118] border border-[#d4af77]/40 px-3 py-2 rounded">
+                    <div class="flex items-center gap-x-2 stat-label">
+                        <img src="https://www.gamecircuit.co.uk/uploads/1/5/2/9/152994747/supplies_orig.png" class="w-4 h-4" alt="Supplies">
+                        <span>Supplies</span>
+                    </div>
+                    <span class="value">680</span>
+                </div>
+            `;
+        }
+
+        // ==================== PROGRESSION ====================
+        function addXP(amount) {
+            gameState.xp += amount;
+            if (gameState.xp >= gameState.xpToLevel) {
+                levelUp();
+            }
+            updateUI();
+        }
+
+        function levelUp() {
+            if (gameState.xp < gameState.xpToLevel) {
+                showToast("Not enough XP to level up yet!");
+                return;
+            }
+            
+            gameState.level++;
+            gameState.xp -= gameState.xpToLevel;
+            gameState.xpToLevel = Math.floor(gameState.xpToLevel * 1.4);
+            
+            gameState.maxCrew += 6;
+            gameState.maxShips += 1;
+            gameState.maxCannons += 2;
+            gameState.morale = Math.min(100, gameState.morale + 6);
+            
+            showToast(`LEVEL UP! You are now level ${gameState.level}!`);
+            
+            gameState.gold += 1200;
+            gameState.rum += 80;
+            
+            updateUI();
+        }
+
+        function upgradeVIP() {
+            const cost = gameState.vip * 12000;
+            if (gameState.gold < cost) {
+                showToast(`Need ${cost} gold to upgrade VIP!`);
+                return;
+            }
+            gameState.gold -= cost;
+            gameState.vip++;
+            showToast(`VIP upgraded to level ${gameState.vip}!`);
+            updateUI();
+        }
+
+        // ==================== RECRUIT CREW ====================
+        function recruitCrew() {
+            const costGold = 420;
+            const costRum = 55;
+            
+            if (gameState.gold < costGold || gameState.rum < costRum) {
+                showToast("Not enough gold or rum to recruit!");
+                return;
+            }
+            if (gameState.crew >= gameState.maxCrew) {
+                showToast("Crew quarters are full! Upgrade Harbor.");
+                return;
+            }
+            
+            gameState.gold -= costGold;
+            gameState.rum -= costRum;
+            gameState.crew += 4;
+            
+            showToast("Recruited 4 new crew members!");
+            updateUI();
+        }
+
+        // ==================== BUILDING SYSTEM ====================
+        function speedUpBuilding(index, btn) {
+            const item = gameState.buildingQueue[index];
+            const cost = 380;
+            
+            if (gameState.gold < cost) {
+                showToast("Not enough gold to speed up!");
+                return;
+            }
+            
+            gameState.gold -= cost;
+            btn.innerHTML = "Completed!";
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                if (item.name === "Shipyard") {
+                    gameState.maxShips += 1;
+                    gameState.maxCannons += 2;
+                } else if (item.name === "Harbor") {
+                    gameState.maxCrew += 10;
+                }
+                
+                gameState.buildingQueue.splice(index, 1);
+                showToast(`${item.name} upgraded!`);
+                updateUI();
+            }, 650);
+        }
+
+        function addBuildingSlot() {
+            if (gameState.buildingQueue.length >= 3) {
+                showToast("Queue is full!");
+                return;
+            }
+            
+            const newBuilding = {
+                name: gameState.buildingQueue.length % 2 === 0 ? "Shipyard" : "Harbor",
+                level: Math.floor(Math.random() * 2) + 2,
+                time: "08:00:00"
+            };
+            gameState.buildingQueue.push(newBuilding);
+            showToast("New building added to queue.");
+            updateUI();
+        }
+
+        // ==================== SAILING ====================
+        function sailAction() {
+            if (gameState.energy < 6) {
+                showToast("Not enough energy! Rest or use rum.");
+                return;
+            }
+            
+            gameState.energy -= 6;
+            
+            const goldGain = Math.floor(Math.random() * 420) + 180;
+            const woodGain = Math.floor(Math.random() * 95) + 45;
+            const rumGain = Math.floor(Math.random() * 35) + 15;
+            
+            gameState.gold += goldGain;
+            gameState.wood += woodGain;
+            gameState.rum += rumGain;
+            gameState.rumPercent = Math.min(100, gameState.rumPercent + 7);
+            
+            addXP(95);
+            
+            showToast(`Sailed successfully! +${goldGain} gold, +${woodGain} wood, +${rumGain} rum`);
+            
+            if (Math.random() < 0.32) {
+                setTimeout(() => {
+                    showToast("You spotted a small merchant vessel!");
+                    setTimeout(() => {
+                        if (confirm("Attack the small merchant?")) {
+                            performQuickBattle("small_merchant");
+                        }
+                    }, 400);
+                }, 1100);
+            }
+            
+            updateUI();
+        }
+
+        // ==================== COMBAT SYSTEM ====================
+        let currentTarget = null;
+
+        function selectTarget(element) {
+            document.querySelectorAll('.map-element').forEach(el => el.style.boxShadow = '');
+            element.style.boxShadow = '0 0 0 4px #ef4444';
+            currentTarget = element.id;
+            showToast("Merchant Fleet selected. Ready to attack?");
+        }
+
+        function confirmAttack() {
+            const modal = document.getElementById('modal');
+            const content = document.getElementById('modal-content');
+            
+            content.innerHTML = `
+                <div class="p-5 text-center">
+                    <img src="https://www.gamecircuit.co.uk/uploads/1/5/2/9/152994747/ship44_orig.jpg" class="w-28 h-20 object-contain mx-auto mb-3 rounded" alt="Target">
+                    
+                    <h3 class="text-2xl font-bold text-[#d4af77] mb-1">ATTACK MERCHANT FLEET?</h3>
+                    <p class="text-sm text-[#d4af77]/80 mb-4">Level 24 • Distance 12.4</p>
+                    
+                    <div class="bg-[#2c2118] border border-red-900 p-3 mb-4 text-left text-sm">
+                        <div class="font-bold mb-2 text-red-400">Battle Preview</div>
+                        <div class="grid grid-cols-2 gap-y-1 text-xs">
+                            <div>Your Ships:</div>
+                            <div class="text-right font-bold">${gameState.ships} / ${gameState.maxShips}</div>
+                            
+                            <div>Your Cannons:</div>
+                            <div class="text-right font-bold">${gameState.cannons}</div>
+                            
+                            <div>Enemy Strength:</div>
+                            <div class="text-right font-bold">Moderate</div>
+                            
+                            <div>Win Chance:</div>
+                            <div class="text-right font-bold text-emerald-400">${calculateWinChance()}%</div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex gap-3">
+                        <button onclick="startBattle()" class="game-button flex-1 py-3 text-lg">CONFIRM ATTACK</button>
+                        <button onclick="hideModal()" class="flex-1 py-3 text-lg border-2 border-[#d4af77] text-[#d4af77] hover:bg-[#2c2118]">CANCEL</button>
+                    </div>
+                </div>
+            `;
+            
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function calculateWinChance() {
+            const cannons = gameState.cannons || 3;
+            const ships = gameState.ships || 1;
+            const morale = gameState.morale || 68;
+            const difficulty = gameState.difficulty || "normal";
+            
+            let base = 48;
+            base += (cannons - 3) * 4;
+            base += (ships - 1) * 8;
+            base += Math.floor((morale - 60) / 2.5);
+            
+            if (difficulty === "easy") base += 20;
+            if (difficulty === "hard") base -= 18;
+            
+            return Math.max(18, Math.min(88, base));
+        }
+
+        function startBattle() {
+            const content = document.getElementById('modal-content');
+            const winChance = calculateWinChance();
+            const won = Math.random() * 100 < winChance;
+            
+            content.innerHTML = `
+                <div class="p-5 text-center">
+                    <div class="mb-5">
+                        <i class="fas fa-bomb text-6xl text-red-500 animate-pulse"></i>
+                    </div>
+                    <h3 class="text-3xl font-bold text-red-400 mb-2">BATTLE IN PROGRESS...</h3>
+                    <div class="text-sm mb-4">Your fleet engages the Merchant Fleet!</div>
+                    
+                    <div class="w-full bg-black border border-red-900 h-3.5 mb-1 rounded">
+                        <div class="bg-gradient-to-r from-red-600 to-orange-500 h-full transition-all duration-1000" style="width: 38%" id="battle-bar"></div>
+                    </div>
+                    <div class="text-xs text-red-400">Exchanging cannon fire...</div>
+                </div>
+            `;
+            
+            setTimeout(() => {
+                const bar = document.getElementById('battle-bar');
+                if (bar) bar.style.width = '100%';
+                
+                setTimeout(() => {
+                    if (won) {
+                        const goldLoot = Math.floor(4200 * (gameState.difficulty === "easy" ? 1.35 : gameState.difficulty === "hard" ? 0.72 : 1));
+                        const woodLoot = Math.floor(1850 * (gameState.difficulty === "easy" ? 1.35 : gameState.difficulty === "hard" ? 0.72 : 1));
+                        const rumLoot = Math.floor(920 * (gameState.difficulty === "easy" ? 1.35 : gameState.difficulty === "hard" ? 0.72 : 1));
+                        
+                        gameState.gold += goldLoot;
+                        gameState.wood += woodLoot;
+                        gameState.rum += rumLoot;
+                        gameState.kills += 2;
+                        gameState.morale = Math.min(100, gameState.morale + 5);
+                        addXP(680);
+                        
+                        content.innerHTML = `
+                            <div class="p-5 text-center">
+                                <div class="text-6xl mb-3">🏆</div>
+                                <h3 class="text-3xl font-bold text-emerald-400 mb-1">VICTORY!</h3>
+                                <p class="mb-4">You defeated the Merchant Fleet!</p>
+                                
+                                <div class="bg-emerald-900/30 border border-emerald-600 p-3 mb-4 text-sm">
+                                    <div class="font-bold mb-1">Loot Received:</div>
+                                    <div class="grid grid-cols-2 gap-1 text-left">
+                                        <div>💰 +${goldLoot.toLocaleString()} Gold</div>
+                                        <div>🪵 +${woodLoot.toLocaleString()} Wood</div>
+                                        <div>🍺 +${rumLoot.toLocaleString()} Rum</div>
+                                        <div>☠️ +2 Kills</div>
+                                    </div>
+                                </div>
+                                
+                                <button onclick="hideModal(); updateUI()" class="game-button px-8 py-2">COLLECT LOOT</button>
+                            </div>
+                        `;
+                    } else {
+                        const goldLoss = Math.floor(gameState.gold * 0.15);
+                        const crewLoss = Math.floor(gameState.crew * 0.12);
+                        
+                        gameState.gold = Math.max(0, gameState.gold - goldLoss);
+                        gameState.crew = Math.max(6, gameState.crew - crewLoss);
+                        gameState.morale = Math.max(35, gameState.morale - 14);
+                        
+                        content.innerHTML = `
+                            <div class="p-5 text-center">
+                                <div class="text-6xl mb-3">💀</div>
+                                <h3 class="text-3xl font-bold text-red-400 mb-1">DEFEAT...</h3>
+                                <p class="mb-4">Your fleet was forced to retreat.</p>
+                                
+                                <div class="bg-red-900/30 border border-red-600 p-3 mb-4 text-sm">
+                                    <div class="font-bold mb-1">Losses:</div>
+                                    <div class="grid grid-cols-2 gap-1 text-left">
+                                        <div>💰 -${goldLoss.toLocaleString()} Gold</div>
+                                        <div>👥 -${crewLoss} Crew</div>
+                                        <div>Morale dropped significantly</div>
+                                    </div>
+                                </div>
+                                
+                                <button onclick="hideModal(); updateUI()" class="game-button px-8 py-2">ACCEPT DEFEAT</button>
+                            </div>
+                        `;
+                    }
+                    updateUI();
+                }, 1350);
+            }, 1850);
+        }
+
+        function scoutTarget() {
+            showToast("Scouting the Merchant Fleet...");
+            
+            setTimeout(() => {
+                const modal = document.getElementById('modal');
+                const content = document.getElementById('modal-content');
+                
+                content.innerHTML = `
+                    <div class="p-5">
+                        <h3 class="font-bold text-xl mb-3 flex items-center gap-x-2 text-[#d4af77]">
+                            <i class="fas fa-binoculars"></i> SCOUT REPORT
+                        </h3>
+                        
+                        <div class="space-y-3 text-sm">
+                            <div class="flex justify-between border-b border-[#d4af77]/30 pb-2">
+                                <span>Fleet Composition</span>
+                                <span class="font-bold">3 Merchant Ships • 1 Escort</span>
+                            </div>
+                            <div class="flex justify-between border-b border-[#d4af77]/30 pb-2">
+                                <span>Defensive Cannons</span>
+                                <span class="font-bold">11</span>
+                            </div>
+                            <div class="flex justify-between border-b border-[#d4af77]/30 pb-2">
+                                <span>Morale</span>
+                                <span class="font-bold text-emerald-400">Low (41%)</span>
+                            </div>
+                            <div>
+                                <span class="block mb-1">Recommended Strategy:</span>
+                                <span class="px-3 py-1 bg-emerald-800 text-emerald-300 text-xs rounded">Full broadside attack recommended</span>
+                            </div>
+                        </div>
+                        
+                        <button onclick="hideModal()" class="mt-5 w-full py-2 border border-[#d4af77] text-sm">CLOSE REPORT</button>
+                    </div>
+                `;
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }, 650);
+        }
+
+        function performQuickBattle(type) {
+            const won = Math.random() > 0.38;
+            if (won) {
+                const g = Math.floor(Math.random() * 380) + 220;
+                gameState.gold += g;
+                gameState.kills += 1;
+                addXP(145);
+                showToast(`Quick victory! Looted ${g} gold.`);
+            } else {
+                const loss = Math.floor(gameState.gold * 0.08);
+                gameState.gold = Math.max(0, gameState.gold - loss);
+                gameState.morale = Math.max(45, gameState.morale - 6);
+                showToast(`Ambushed! Lost ${loss} gold.`);
+            }
+            updateUI();
+        }
+
+        // ==================== DAILY REWARDS ====================
+        function claimDailyReward() {
+            const today = new Date().toDateString();
+            if (gameState.lastDailyClaim === today) {
+                showToast("Already claimed today's reward!");
+                return;
+            }
+            
+            const goldReward = 1450 + (gameState.vip * 350);
+            const rumReward = 95 + (gameState.vip * 25);
+            
+            gameState.gold += goldReward;
+            gameState.rum += rumReward;
+            gameState.lastDailyClaim = today;
+            
+            showToast(`Daily reward claimed! +${goldReward} gold, +${rumReward} rum`);
+            updateUI();
+        }
+
+        // ==================== TABS & NAVIGATION ====================
+        function switchTab(element, tab) {
+            document.querySelectorAll('.nav-tab').forEach(el => el.classList.remove('active'));
+            element.classList.add('active');
+            
+            if (tab === 'shop') {
+                showShop();
+            } else if (tab === 'quests') {
+                showQuests();
+            } else if (tab === 'shipyard') {
+                showShipyard();
+            } else if (tab === 'inventory') {
+                showInventory();
+            } else if (tab === 'port') {
+                showPort();
+            } else if (tab === 'alliance') {
+                showAlliance();
+            } else {
+                showToast(`Opened ${tab.toUpperCase()} tab.`);
+            }
+        }
+
+        function showShop() {
+            const modal = document.getElementById('modal');
+            const content = document.getElementById('modal-content');
+            
+            content.innerHTML = `
+                <div class="p-5">
+                    <h3 class="font-bold text-2xl mb-4 text-center text-[#d4af77]">BLACK MARKET</h3>
+                    
+                    <div class="space-y-3">
+                        <div onclick="buyItem('crew', 4, 420, 55)" class="flex justify-between items-center bg-[#2c2118] p-3 rounded cursor-pointer hover:bg-[#3a2f1f]">
+                            <div><span class="font-bold">Recruit 4 Crew</span><br><span class="text-xs text-[#d4af77]/70">+4 crew members</span></div>
+                            <div class="text-right"><span class="font-bold text-yellow-400">420 Gold</span><br><span class="text-xs">+55 Rum</span></div>
+                        </div>
+                        
+                        <div onclick="buyItem('cannons', 2, 980, 0)" class="flex justify-between items-center bg-[#2c2118] p-3 rounded cursor-pointer hover:bg-[#3a2f1f]">
+                            <div><span class="font-bold">2x Heavy Cannons</span><br><span class="text-xs text-[#d4af77]/70">+2 cannons</span></div>
+                            <div class="text-right font-bold text-yellow-400">980 Gold</div>
+                        </div>
+                        
+                        <div onclick="buyItem('rum', 180, 195, 0)" class="flex justify-between items-center bg-[#2c2118] p-3 rounded cursor-pointer hover:bg-[#3a2f1f]">
+                            <div><span class="font-bold">180 Barrels of Rum</span><br><span class="text-xs text-[#d4af77]/70">+12% Morale</span></div>
+                            <div class="text-right font-bold text-yellow-400">195 Gold</div>
+                        </div>
+                        
+                        <div onclick="buyItem('ship', 1, 6800, 0)" class="flex justify-between items-center bg-[#2c2118] p-3 rounded cursor-pointer hover:bg-[#3a2f1f]">
+                            <div><span class="font-bold">New Sloop</span><br><span class="text-xs text-[#d4af77]/70">+1 Ship</span></div>
+                            <div class="text-right font-bold text-yellow-400">6,800 Gold</div>
+                        </div>
+                    </div>
+                    
+                    <button onclick="hideModal()" class="mt-5 w-full py-2 border border-[#d4af77]">CLOSE</button>
+                </div>
+            `;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function buyItem(type, amount, goldCost, rumCost) {
+            if (gameState.gold < goldCost || gameState.rum < rumCost) {
+                showToast("Not enough resources!");
+                return;
+            }
+            
+            gameState.gold -= goldCost;
+            gameState.rum -= rumCost;
+            
+            if (type === 'crew') {
+                gameState.crew = Math.min(gameState.maxCrew, gameState.crew + amount);
+            } else if (type === 'cannons') {
+                gameState.cannons = Math.min(gameState.maxCannons, gameState.cannons + amount);
+            } else if (type === 'rum') {
+                gameState.rumPercent = Math.min(100, gameState.rumPercent + 12);
+            } else if (type === 'ship') {
+                if (gameState.ships >= gameState.maxShips) {
+                    showToast("You need a bigger harbor first!");
+                    return;
+                }
+                gameState.ships++;
+            }
+            
+            showToast(`Purchased successfully!`);
+            hideModal();
+            updateUI();
+        }
+
+        function showQuests() {
+            const modal = document.getElementById('modal');
+            const content = document.getElementById('modal-content');
+            
+            content.innerHTML = `
+                <div class="p-5">
+                    <h3 class="font-bold text-2xl mb-4 text-center">ACTIVE QUESTS</h3>
+                    
+                    <div class="space-y-3 text-sm">
+                        <div class="bg-[#2c2118] p-3 rounded">
+                            <div class="font-bold">Raid 2 Merchant Fleets</div>
+                            <div class="text-emerald-400 text-xs">Progress: 0/2</div>
+                            <div class="text-xs mt-1">Reward: 3,500 Gold + 280 XP</div>
+                        </div>
+                        
+                        <div class="bg-[#2c2118] p-3 rounded">
+                            <div class="font-bold">Reach Level 5</div>
+                            <div class="text-emerald-400 text-xs">Progress: ${gameState.level}/5</div>
+                            <div class="text-xs mt-1">Reward: 2,000 Gold</div>
+                        </div>
+                        
+                        <div class="bg-[#2c2118] p-3 rounded">
+                            <div class="font-bold">Recruit 30 Crew</div>
+                            <div class="text-emerald-400 text-xs">Progress: ${gameState.crew}/30</div>
+                            <div class="text-xs mt-1">Reward: 1,800 Gold</div>
+                        </div>
+                    </div>
+                    
+                    <button onclick="hideModal()" class="mt-5 w-full py-2 border border-[#d4af77]">CLOSE</button>
+                </div>
+            `;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function showShipyard() {
+            showToast("Shipyard: Upgrading your fleet...");
+            setTimeout(() => {
+                if (confirm("Upgrade your sloop? Cost: 3,200 gold")) {
+                    if (gameState.gold >= 3200) {
+                        gameState.gold -= 3200;
+                        gameState.cannons += 2;
+                        gameState.morale += 5;
+                        showToast("Sloop upgraded! +2 Cannons");
+                        updateUI();
+                    }
+                }
+            }, 400);
+        }
+
+        function showInventory() {
+            const modal = document.getElementById('modal');
+            const content = document.getElementById('modal-content');
+            
+            content.innerHTML = `
+                <div class="p-5">
+                    <h3 class="font-bold text-2xl mb-4 text-center text-[#d4af77]">INVENTORY</h3>
+                    
+                    <div class="space-y-2 text-sm">
+                        <div class="flex justify-between items-center bg-[#2c2118] border border-[#d4af77]/40 px-3 py-2 rounded">
+                            <div class="flex items-center gap-x-2 stat-label">
+                                <i class="fas fa-coins text-yellow-400 w-4"></i> 
+                                <span>Gold Doubloons</span>
+                            </div>
+                            <span class="value">${gameState.gold.toLocaleString()}</span>
+                        </div>
+                        
+                        <div class="flex justify-between items-center bg-[#2c2118] border border-[#d4af77]/40 px-3 py-2 rounded">
+                            <div class="flex items-center gap-x-2 stat-label">
+                                <img src="https://www.gamecircuit.co.uk/uploads/1/5/2/9/152994747/e00c49d6-2431-43f8-add3-92af69e0e46a_orig.png" class="w-4 h-4" alt="Wood">
+                                <span>Wood Planks</span>
+                            </div>
+                            <span class="value">${gameState.wood.toLocaleString()}</span>
+                        </div>
+                        
+                        <div class="flex justify-between items-center bg-[#2c2118] border border-[#d4af77]/40 px-3 py-2 rounded">
+                            <div class="flex items-center gap-x-2 stat-label">
+                                <img src="https://www.gamecircuit.co.uk/uploads/1/5/2/9/152994747/rum_orig.png" class="w-4 h-4" alt="Rum">
+                                <span>Rum Barrels</span>
+                            </div>
+                            <span class="value">${gameState.rum.toLocaleString()}</span>
+                        </div>
+                        
+                        <div class="flex justify-between items-center bg-[#2c2118] border border-[#d4af77]/40 px-3 py-2 rounded">
+                            <div class="flex items-center gap-x-2 stat-label">
+                                <img src="https://www.gamecircuit.co.uk/uploads/1/5/2/9/152994747/ruby_orig.png" class="w-4 h-4" alt="Gems">
+                                <span>Ancient Fragments</span>
+                            </div>
+                            <span class="value">${gameState.gems}</span>
+                        </div>
+                        
+                        <div class="flex justify-between items-center bg-[#2c2118] border border-[#d4af77]/40 px-3 py-2 rounded">
+                            <div class="flex items-center gap-x-2 stat-label">
+                                <img src="https://www.gamecircuit.co.uk/uploads/1/5/2/9/152994747/sukllaf_orig.png" class="w-4 h-4" alt="Kills">
+                                <span>Kills Recorded</span>
+                            </div>
+                            <span class="value">${gameState.kills}</span>
+                        </div>
+                    </div>
+                    
+                    <button onclick="hideModal()" class="mt-5 w-full py-2 border border-[#d4af77]">CLOSE</button>
+                </div>
+            `;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        // ==================== BOTTOM NAV ====================
+        function goToTavern() {
+            showToast("You enter the rowdy tavern...");
+            setTimeout(() => {
+                if (confirm("Spend 180 gold to boost Morale by 10%?")) {
+                    if (gameState.gold >= 180) {
+                        gameState.gold -= 180;
+                        gameState.morale = Math.min(100, gameState.morale + 10);
+                        updateUI();
+                    }
+                }
+            }, 480);
+        }
+
+        function goToMarket() { showShop(); }
+        function goToBlacksmith() { showShipyard(); }
+        function goToAbilities() {
+            const modal = document.getElementById('modal');
+            const content = document.getElementById('modal-content');
+            
+            content.innerHTML = `
+                <div class="p-5">
+                    <h3 class="font-bold text-xl mb-4 flex items-center gap-x-2"><i class="fas fa-magic text-purple-400"></i> SPECIAL ABILITIES</h3>
+                    
+                    <div class="space-y-3 text-sm">
+                        <div class="bg-[#2c2118] p-3 rounded border border-[#d4af77]/40">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <div class="font-bold">Broadside Mastery</div>
+                                    <div class="text-xs text-[#d4af77]/70">+15% win chance in combat</div>
+                                </div>
+                                <button onclick="unlockAbility(this, 'broadside')" class="text-xs px-3 py-1 bg-[#8b0000] hover:bg-red-700 rounded border border-[#d4af77]/60">UNLOCK (800g)</button>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-[#2c2118] p-3 rounded border border-[#d4af77]/40">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <div class="font-bold">Rum Runner</div>
+                                    <div class="text-xs text-[#d4af77]/70">Sailing costs 30% less energy</div>
+                                </div>
+                                <button onclick="unlockAbility(this, 'rumrunner')" class="text-xs px-3 py-1 bg-[#8b0000] hover:bg-red-700 rounded border border-[#d4af77]/60">UNLOCK (650g)</button>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-[#2c2118] p-3 rounded border border-[#d4af77]/40">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <div class="font-bold">Iron Will</div>
+                                    <div class="text-xs text-[#d4af77]/70">Morale decays much slower</div>
+                                </div>
+                                <button onclick="unlockAbility(this, 'ironwill')" class="text-xs px-3 py-1 bg-[#8b0000] hover:bg-red-700 rounded border border-[#d4af77]/60">UNLOCK (1200g)</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <p class="text-center text-[10px] text-[#d4af77]/60 mt-4">Abilities are permanent once unlocked.</p>
+                    <button onclick="hideModal()" class="mt-4 w-full py-2 border border-[#d4af77]">CLOSE</button>
+                </div>
+            `;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+        
+        function unlockAbility(btn, ability) {
+            const costs = { broadside: 800, rumrunner: 650, ironwill: 1200 };
+            const cost = costs[ability] || 500;
+            
+            if (gameState.gold < cost) {
+                showToast("Not enough gold!");
+                return;
+            }
+            gameState.gold -= cost;
+            btn.outerHTML = `<span class="text-emerald-400 text-xs font-bold">UNLOCKED ✓</span>`;
+            updateUI();
+            showToast("Ability unlocked! It will help you on your journeys.");
+        }
+        
+        function goToCrew() {
+            const modal = document.getElementById('modal');
+            const content = document.getElementById('modal-content');
+            
+            content.innerHTML = `
+                <div class="p-5">
+                    <h3 class="font-bold text-xl mb-3">RECRUIT CREW</h3>
+                    <p class="text-sm mb-4">Current: ${gameState.crew} / ${gameState.maxCrew}</p>
+                    
+                    <button onclick="recruitCrew(); hideModal()" class="game-button w-full py-3 mb-2">Recruit 4 Crew (420 Gold + 55 Rum)</button>
+                    <button onclick="hideModal()" class="w-full py-2 border border-[#d4af77]">CANCEL</button>
+                </div>
+            `;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+        
+        function goToAchievements() {
+            const modal = document.getElementById('modal');
+            const content = document.getElementById('modal-content');
+            
+            content.innerHTML = `
+                <div class="p-5">
+                    <h3 class="font-bold text-xl mb-3">ACHIEVEMENTS</h3>
+                    <div class="space-y-2 text-sm">
+                        <div class="flex justify-between bg-[#2c2118] p-2 rounded"><span>🏴‍☠️ First Steps</span> <span class="text-emerald-400">✓</span></div>
+                        <div class="flex justify-between bg-[#2c2118] p-2 rounded"><span>💰 First Loot</span> <span class="text-emerald-400">✓</span></div>
+                        <div class="flex justify-between bg-[#2c2118] p-2 rounded opacity-60"><span>⚓ Reach Level 5</span> <span>${gameState.level}/5</span></div>
+                        <div class="flex justify-between bg-[#2c2118] p-2 rounded opacity-60"><span>👑 Defeat a Merchant Fleet</span> <span>0/1</span></div>
+                    </div>
+                    <button onclick="hideModal()" class="mt-4 w-full py-2 border border-[#d4af77]">CLOSE</button>
+                </div>
+            `;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        // ==================== TOP BAR ACTIONS ====================
+        function showRanking() {
+            const modal = document.getElementById('modal');
+            const content = document.getElementById('modal-content');
+            
+            content.innerHTML = `
+                <div class="p-5">
+                    <h3 class="font-bold text-xl mb-4 flex items-center gap-x-2"><i class="fas fa-trophy text-yellow-400"></i> LEADERBOARDS</h3>
+                    <div class="space-y-1 text-sm">
+                        <div class="flex justify-between p-2 bg-[#2c2118]"><span>1. BlackBeard</span> <span class="font-bold">184,920</span></div>
+                        <div class="flex justify-between p-2 bg-[#2c2118]"><span>2. Calico Jack</span> <span class="font-bold">172,450</span></div>
+                        <div class="flex justify-between p-2 bg-emerald-900/40 border border-emerald-600"><span>3. ${gameState.captainName || "You"} (You)</span> <span class="font-bold">${gameState.gold}</span></div>
+                    </div>
+                    <button onclick="hideModal()" class="mt-4 w-full py-2 border border-[#d4af77]">CLOSE</button>
+                </div>
+            `;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function showInbox() {
+            const modal = document.getElementById('modal');
+            const content = document.getElementById('modal-content');
+            
+            content.innerHTML = `
+                <div class="p-5">
+                    <h3 class="font-bold text-2xl mb-4 text-center text-[#d4af77]">INBOX</h3>
+                    
+                    <div class="space-y-3 text-sm">
+                        <div class="p-4 bg-[#2c2118] border-l-4 border-red-500 rounded">
+                            <div class="font-bold text-[#d4af77]">Welcome aboard, Captain!</div>
+                            <div class="text-xs mt-1">Your journey on the high seas begins now. Fair winds!</div>
+                        </div>
+                        
+                        <div class="p-4 bg-[#2c2118] border-l-4 border-yellow-500 rounded">
+                            <div class="font-bold text-[#d4af77]">New Quest Available</div>
+                            <div class="text-xs mt-1">"First Blood" - Defeat your first merchant fleet.</div>
+                        </div>
+                        
+                        <div class="p-4 bg-[#2c2118] border-l-4 border-emerald-500 rounded">
+                            <div class="font-bold text-[#d4af77]">Daily Login Streak</div>
+                            <div class="text-xs mt-1">Day 1 • Keep logging in for bigger rewards!</div>
+                        </div>
+                    </div>
+                    
+                    <button onclick="hideModal()" class="mt-5 w-full py-2 border border-[#d4af77]">CLOSE INBOX</button>
+                </div>
+            `;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function showPort() {
+            const modal = document.getElementById('modal');
+            const content = document.getElementById('modal-content');
+            
+            content.innerHTML = `
+                <div class="p-5">
+                    <h3 class="font-bold text-2xl mb-4 text-center text-[#d4af77]">PORT ROYAL</h3>
+                    
+                    <div class="space-y-3">
+                        <div onclick="recruitFromPort()" class="flex justify-between items-center bg-[#2c2118] border border-[#d4af77]/60 p-4 rounded cursor-pointer hover:bg-[#3a2f1f]">
+                            <div>
+                                <div class="font-bold flex items-center gap-x-2"><i class="fas fa-users text-[#d4af77]"></i> Recruit Crew</div>
+                                <div class="text-xs text-emerald-400">+6 Crew • 850 Gold</div>
+                            </div>
+                            <button class="game-button text-xs px-4 py-1">RECRUIT</button>
+                        </div>
+                        
+                        <div onclick="restAtPort()" class="flex justify-between items-center bg-[#2c2118] border border-[#d4af77]/60 p-4 rounded cursor-pointer hover:bg-[#3a2f1f]">
+                            <div>
+                                <div class="font-bold flex items-center gap-x-2"><i class="fas fa-bed text-[#d4af77]"></i> Rest & Recover</div>
+                                <div class="text-xs text-emerald-400">+30% Morale • +20 Energy</div>
+                            </div>
+                            <button class="game-button text-xs px-4 py-1">REST</button>
+                        </div>
+                        
+                        <div onclick="repairShip()" class="flex justify-between items-center bg-[#2c2118] border border-[#d4af77]/60 p-4 rounded cursor-pointer hover:bg-[#3a2f1f]">
+                            <div>
+                                <div class="font-bold flex items-center gap-x-2"><i class="fas fa-tools text-[#d4af77]"></i> Repair Ship</div>
+                                <div class="text-xs text-emerald-400">Restore Ship Health • 600 Gold</div>
+                            </div>
+                            <button class="game-button text-xs px-4 py-1">REPAIR</button>
+                        </div>
+                    </div>
+                    
+                    <button onclick="hideModal()" class="mt-5 w-full py-2 border border-[#d4af77]">LEAVE PORT</button>
+                </div>
+            `;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+        
+        function recruitFromPort() {
+            if (gameState.gold < 850) {
+                showToast("Not enough gold!");
+                return;
+            }
+            gameState.gold -= 850;
+            gameState.crew = Math.min(gameState.maxCrew, gameState.crew + 6);
+            showToast("Recruited 6 crew members at the port!");
+            hideModal();
+            updateUI();
+        }
+        
+        function restAtPort() {
+            gameState.morale = Math.min(100, gameState.morale + 30);
+            gameState.energy = Math.min(100, gameState.energy + 20);
+            showToast("You rested well. Morale and Energy restored!");
+            hideModal();
+            updateUI();
+        }
+        
+        function repairShip() {
+            if (gameState.gold < 600) {
+                showToast("Not enough gold to repair!");
+                return;
+            }
+            gameState.gold -= 600;
+            document.getElementById('ship-health').style.width = '100%';
+            showToast("Ship fully repaired!");
+            hideModal();
+            updateUI();
+        }
+        
+        function showAlliance() {
+            const modal = document.getElementById('modal');
+            const content = document.getElementById('modal-content');
+            
+            content.innerHTML = `
+                <div class="p-5">
+                    <h3 class="font-bold text-2xl mb-4 text-center text-[#d4af77]">YOUR ALLIANCE</h3>
+                    
+                    <div class="bg-[#2c2118] border border-[#d4af77]/60 p-4 rounded mb-4">
+                        <div class="flex justify-between items-center mb-3">
+                            <div>
+                                <div class="font-bold text-lg">The Sea Wolves</div>
+                                <div class="text-xs text-emerald-400">Level 12 Alliance • 47 Members</div>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-xs">Your Rank</div>
+                                <div class="font-bold text-yellow-400">#8</div>
+                            </div>
+                        </div>
+                        
+                        <div class="grid grid-cols-3 gap-2 text-center text-xs">
+                            <div class="bg-black/30 p-2 rounded">
+                                <div class="text-emerald-400">2.4m</div>
+                                <div>Alliance Gold</div>
+                            </div>
+                            <div class="bg-black/30 p-2 rounded">
+                                <div class="text-emerald-400">18</div>
+                                <div>Active Today</div>
+                            </div>
+                            <div class="bg-black/30 p-2 rounded">
+                                <div class="text-emerald-400">4</div>
+                                <div>Online Now</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-2 mb-4">
+                        <div class="flex justify-between items-center bg-[#2c2118] p-3 rounded border border-[#d4af77]/40">
+                            <div><span class="font-bold">CaptainBlack</span> <span class="text-xs text-emerald-400">(Online)</span></div>
+                            <div class="text-xs">Rank #3</div>
+                        </div>
+                        <div class="flex justify-between items-center bg-[#2c2118] p-3 rounded border border-[#d4af77]/40">
+                            <div><span class="font-bold">RedSiren</span></div>
+                            <div class="text-xs">Rank #12</div>
+                        </div>
+                        <div class="flex justify-between items-center bg-[#2c2118] p-3 rounded border border-[#d4af77]/40">
+                            <div><span class="font-bold">StormBringer</span></div>
+                            <div class="text-xs">Rank #19</div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex gap-2">
+                        <button onclick="donateToAlliance()" class="game-button flex-1 py-2 text-sm">DONATE 500 GOLD</button>
+                        <button onclick="hideModal()" class="flex-1 py-2 border border-[#d4af77] text-sm">CLOSE</button>
+                    </div>
+                </div>
+            `;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+        
+        function donateToAlliance() {
+            if (gameState.gold < 500) {
+                showToast("Not enough gold to donate!");
+                return;
+            }
+            gameState.gold -= 500;
+            gameState.morale = Math.min(100, gameState.morale + 15);
+            showToast("Thank you for your donation! Alliance morale boosted.");
+            hideModal();
+            updateUI();
+        }
+        
+        function showHelp() {
+            const modal = document.getElementById('modal');
+            const content = document.getElementById('modal-content');
+            
+            content.innerHTML = `
+                <div class="p-6">
+                    <h3 class="font-bold text-2xl mb-5 text-center text-[#d4af77]">HOW TO PLAY</h3>
+                    
+                    <div class="space-y-4 text-sm">
+                        <div>
+                            <div class="font-bold text-[#d4af77] mb-1">1. SAIL THE SEAS</div>
+                            <div class="text-[#d4af77]/80">Click the big red SAIL button on the map to earn gold, wood, and rum. Higher energy = more voyages.</div>
+                        </div>
+                        
+                        <div>
+                            <div class="font-bold text-[#d4af77] mb-1">2. RECRUIT CREW &amp; UPGRADE</div>
+                            <div class="text-[#d4af77]/80">Use the Crew button or Port tab to recruit crew. Upgrade buildings in the queue to increase your max crew, ships, and cannons.</div>
+                        </div>
+                        
+                        <div>
+                            <div class="font-bold text-[#d4af77] mb-1">3. ATTACK MERCHANT FLEETS</div>
+                            <div class="text-[#d4af77]/80">Click ATTACK on the right panel. Your win chance depends on ships, cannons, morale, and difficulty. Win big loot!</div>
+                        </div>
+                        
+                        <div>
+                            <div class="font-bold text-[#d4af77] mb-1">4. LEVEL UP &amp; PROGRESS</div>
+                            <div class="text-[#d4af77]/80">Gain XP from sailing and battles. Leveling up permanently increases your power and unlocks better content.</div>
+                        </div>
+                        
+                        <div>
+                            <div class="font-bold text-[#d4af77] mb-1">5. MANAGE RESOURCES</div>
+                            <div class="text-[#d4af77]/80">Keep Rum and Morale high for better combat performance. Visit the Tavern to boost morale.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6 text-center">
+                        <button onclick="hideModal()" class="game-button px-10 py-2">I'M READY, CAPTAIN!</button>
+                    </div>
+                </div>
+            `;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function showSettings() {
+            const modal = document.getElementById('modal');
+            const content = document.getElementById('modal-content');
+            
+            content.innerHTML = `
+                <div class="p-5">
+                    <h3 class="font-bold text-xl mb-4">SETTINGS</h3>
+                    
+                    <div class="mb-4">
+                        <div class="font-bold mb-2">Difficulty</div>
+                        <div class="flex gap-2">
+                            <button onclick="setDifficulty('easy', this)" class="flex-1 py-2 rounded ${gameState.difficulty === 'easy' ? 'bg-emerald-600' : 'bg-[#2c2118] border border-[#d4af77]'}">Easy</button>
+                            <button onclick="setDifficulty('normal', this)" class="flex-1 py-2 rounded ${gameState.difficulty === 'normal' ? 'bg-emerald-600' : 'bg-[#2c2118] border border-[#d4af77]'}">Normal</button>
+                            <button onclick="setDifficulty('hard', this)" class="flex-1 py-2 rounded ${gameState.difficulty === 'hard' ? 'bg-emerald-600' : 'bg-[#2c2118] border border-[#d4af77]'}">Hard</button>
+                        </div>
+                    </div>
+                    
+                    <div class="flex justify-between items-center mb-3"><span>Sound Effects</span> <input type="checkbox" checked class="accent-[#d4af77]"></div>
+                    <div class="flex justify-between items-center mb-3"><span>Auto-save</span> <input type="checkbox" checked class="accent-[#d4af77]"></div>
+                    
+                    <div class="flex gap-2 mt-5">
+                        <button onclick="resetGame()" class="flex-1 py-2 bg-red-900 text-white rounded">RESET PROGRESS</button>
+                        <button onclick="hideModal()" class="flex-1 py-2 border border-[#d4af77]">CLOSE</button>
+                    </div>
+                </div>
+            `;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function setDifficulty(diff, btn) {
+            gameState.difficulty = diff;
+            document.querySelectorAll('#modal-content button').forEach(b => b.classList.remove('bg-emerald-600'));
+            btn.classList.add('bg-emerald-600');
+            showToast(`Difficulty set to ${diff.toUpperCase()}`);
+            setTimeout(hideModal, 550);
+            updateUI();
+        }
+
+        function resetGame() {
+            if (confirm("Reset all progress?")) {
+                localStorage.removeItem('pirateLegendsSave');
+                location.reload();
+            }
+        }
+
+        function hideModal() {
+            const modal = document.getElementById('modal');
+            modal.classList.remove('flex');
+            modal.classList.add('hidden');
+        }
+
+        // ==================== CHAT ====================
+        function switchChatTab(element, tab) {
+            document.querySelectorAll('#chat-messages').forEach(el => el.innerHTML = '');
+            document.querySelectorAll('.flex.text-xs.border-b > div').forEach(el => {
+                el.classList.remove('bg-[#8b0000]', 'text-white');
+                el.classList.add('hover:bg-[#2c2118]');
+            });
+            element.classList.add('bg-[#8b0000]', 'text-white');
+            element.classList.remove('hover:bg-[#2c2118]');
+            
+            const chatBox = document.getElementById('chat-messages');
+            
+            if (tab === 'global') {
+                chatBox.innerHTML = `
+                    <div class="chat-message"><span class="text-red-400">[Global]</span> <span class="text-[#d4af77]">Redbeard:</span> anyone up for a raid?</div>
+                    <div class="chat-message"><span class="text-red-400">[Global]</span> <span class="text-[#d4af77]">Blackstorm:</span> I'm in!</div>
+                `;
+            } else if (tab === 'alliance') {
+                chatBox.innerHTML = `<div class="chat-message"><span class="text-blue-400">[Alliance]</span> <span class="text-[#d4af77]">CaptainRogers:</span> Alliance event in 30 min!</div>`;
+            } else {
+                chatBox.innerHTML = `<div class="chat-message text-center text-[#d4af77]/60 italic py-3">No private messages.</div>`;
+            }
+        }
+
+        function sendChatMessage() {
+            const input = document.getElementById('chat-input');
+            const chatBox = document.getElementById('chat-messages');
+            if (!input.value.trim()) return;
+            
+            const msg = document.createElement('div');
+            msg.className = 'chat-message';
+            const displayName = gameState.captainName || "Captain";
+            msg.innerHTML = `<span class="text-red-400">[Global]</span> <span class="text-[#d4af77]">${displayName}:</span> ${input.value}`;
+            chatBox.appendChild(msg);
+            chatBox.scrollTop = chatBox.scrollHeight;
+            input.value = '';
+            
+            if (Math.random() > 0.65) {
+                setTimeout(() => {
+                    const reply = document.createElement('div');
+                    reply.className = 'chat-message';
+                    reply.innerHTML = `<span class="text-red-400">[Global]</span> <span class="text-[#d4af77]">Redbeard:</span> Aye captain!`;
+                    chatBox.appendChild(reply);
+                    chatBox.scrollTop = chatBox.scrollHeight;
+                }, 1200);
+            }
+        }
+
+        // ==================== TOAST ====================
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.className = `fixed bottom-6 left-1/2 -translate-x-1/2 bg-[#2c2118] border border-[#d4af77] text-[#d4af77] px-6 py-2.5 rounded-full text-sm z-[999] shadow-xl flex items-center gap-x-2`;
+            toast.innerHTML = `<i class="fas fa-info-circle"></i> <span>${message}</span>`;
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.style.transition = 'all 0.3s ease';
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 280);
+            }, 2300);
+        }
+
+        // ==================== INTRO MODAL (First Time Name Creation) ====================
+        function showIntroModal() {
+            const modal = document.getElementById('modal');
+            const content = document.getElementById('modal-content');
+            
+            content.innerHTML = `
+                <div class="p-6">
+                    <div class="text-center mb-5">
+                        <i class="fas fa-skull-crossbones text-5xl text-[#d4af77]"></i>
+                        <h2 class="text-3xl font-bold text-[#d4af77] mt-3">Ahoy, Captain!</h2>
+                        <p class="text-[#d4af77]/80 mt-1">The high seas call. Before ye set sail, claim yer name and christen yer vessel.</p>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-xs uppercase tracking-widest text-[#d4af77] mb-1.5">Captain's Name</label>
+                            <input id="intro-captain" type="text" value="${gameState.captainName}" 
+                                   class="w-full bg-[#1a120b] border-2 border-[#d4af77] focus:border-[#ffcc66] text-white text-lg px-4 py-2.5 rounded-lg outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs uppercase tracking-widest text-[#d4af77] mb-1.5">Ship's Name</label>
+                            <input id="intro-ship" type="text" value="${gameState.shipName}" 
+                                   class="w-full bg-[#1a120b] border-2 border-[#d4af77] focus:border-[#ffcc66] text-white text-lg px-4 py-2.5 rounded-lg outline-none">
+                        </div>
+                    </div>
+                    
+                    <div class="flex gap-3 mt-6">
+                        <button onclick="randomizeNames()" 
+                                class="flex-1 py-2.5 text-sm border-2 border-[#d4af77] text-[#d4af77] hover:bg-[#2c2118] rounded-lg font-bold">RANDOMIZE</button>
+                        <button onclick="confirmIntroNames()" 
+                                class="game-button flex-1 py-2.5 text-lg">SET SAIL &amp; BEGIN!</button>
+                    </div>
+                    
+                    <p class="text-center text-[10px] text-[#d4af77]/50 mt-4">These names will appear throughout yer journey. Ye can change them anytime.</p>
+                </div>
+            `;
+            
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            
+            // Focus first input
+            setTimeout(() => {
+                const capInput = document.getElementById('intro-captain');
+                if (capInput) capInput.focus();
+                if (capInput) capInput.select();
+            }, 100);
+        }
+        
+        function randomizeNames() {
+            const captains = ["Blackbeard", "Calico Jack", "Anne Bonny", "Bartholomew", "Mary Read", "Edward Teach", "Henry Morgan", "Stede Bonnet"];
+            const ships = ["The Black Pearl", "The Sea Wolf", "The Kraken's Fury", "The Golden Hind", "The Revenge", "The Queen Anne's Revenge", "The Flying Dutchman", "The Bloody Rose"];
+            
+            const capInput = document.getElementById('intro-captain');
+            const shipInput = document.getElementById('intro-ship');
+            
+            if (capInput) capInput.value = captains[Math.floor(Math.random() * captains.length)];
+            if (shipInput) shipInput.value = ships[Math.floor(Math.random() * ships.length)];
+        }
+        
+        function confirmIntroNames() {
+            const capInput = document.getElementById('intro-captain');
+            const shipInput = document.getElementById('intro-ship');
+            
+            if (capInput && capInput.value.trim()) {
+                gameState.captainName = capInput.value.trim();
+            }
+            if (shipInput && shipInput.value.trim()) {
+                gameState.shipName = shipInput.value.trim();
+            }
+            
+            localStorage.setItem('pirateIntroShown', 'true');
+            saveGame();
+            updateUI();
+            hideModal();
+            
+            showToast(`Welcome aboard, Captain ${gameState.captainName}! The ${gameState.shipName} awaits yer command.`);
+            
+            // Update chat to use new name if possible (simple refresh)
+            setTimeout(() => {
+                const chatBox = document.getElementById('chat-messages');
+                if (chatBox) {
+                    chatBox.innerHTML = `
+                        <div class="chat-message"><span class="text-red-400">[Global]</span> <span class="text-[#d4af77]">${gameState.captainName}:</span> Ready to plunder!</div>
+                    `;
+                }
+            }, 500);
+        }
+        
+        // ==================== SEA TRAVEL SYSTEM (North Sea <-> Southern Archipelago) ====================
+        function updateSeaDisplay() {
+            const seaNameEl = document.getElementById('current-sea-name');
+            if (!seaNameEl) return;
+            
+            if (gameState.currentSea === 'southern') {
+                seaNameEl.textContent = 'Southern Archipelago';
+                seaNameEl.style.color = '#67e8f9'; // turquoise vibe
+            } else {
+                seaNameEl.textContent = 'North Sea';
+                seaNameEl.style.color = '#d4af77';
+            }
+        }
+        
+        function travelBetweenSeas() {
+            const mapArea = document.getElementById('map-area');
+            if (!mapArea) return;
+            
+            const costEnergy = 20;
+            const costRum = 30;
+            
+            if (gameState.energy < costEnergy || gameState.rum < costRum) {
+                showToast("Not enough energy or rum to make the voyage!");
+                return;
+            }
+            
+            const goingToSouthern = gameState.currentSea === 'north';
+            const targetSea = goingToSouthern ? 'southern' : 'north';
+            const targetName = goingToSouthern ? 'Southern Archipelago' : 'North Sea';
+            const newBg = goingToSouthern 
+                ? 'https://www.gamecircuit.co.uk/uploads/1/5/2/9/152994747/2272eee0-9eb3-40bb-b41b-2405dcbfdece_orig.png'
+                : 'https://www.gamecircuit.co.uk/uploads/1/5/2/9/152994747/sea_orig.jpg';
+            
+            // Confirm travel
+            if (!confirm(`Sail to the ${targetName}? (Costs ${costEnergy} Energy + ${costRum} Rum)`)) {
+                return;
+            }
+            
+            // Pay cost
+            gameState.energy -= costEnergy;
+            gameState.rum = Math.max(0, gameState.rum - costRum);
+            gameState.currentSea = targetSea;
+            
+            // Change background with nice transition
+            mapArea.style.transition = 'background-image 1.2s ease-in-out';
+            mapArea.style.backgroundImage = `url('${newBg}')`;
+            
+            // Small discovery reward / flavor
+            const goldReward = goingToSouthern ? 450 : 280;
+            gameState.gold += goldReward;
+            gameState.morale = Math.min(100, gameState.morale + (goingToSouthern ? 8 : 4));
+            addXP(goingToSouthern ? 220 : 120);
+            
+            updateUI();
+            
+            const arrivalMsg = goingToSouthern 
+                ? `You have arrived in the lush Southern Archipelago! +${goldReward} gold discovery bonus.`
+                : `You have returned to the familiar North Sea.`;
+            
+            showToast(arrivalMsg);
+            
+            // Optional: nudge player ship position a bit for "new area" feel
+            const playerShip = document.getElementById('player-ship');
+            if (playerShip && goingToSouthern) {
+                playerShip.style.transition = 'left 1.5s ease, top 1.5s ease';
+                playerShip.style.left = '28%';
+                playerShip.style.top = '42%';
+                setTimeout(() => {
+                    if (playerShip) playerShip.style.transition = '';
+                }, 1600);
+            } else if (playerShip) {
+                playerShip.style.left = '36%';
+                playerShip.style.top = '58%';
+            }
+            
+            // Update sea name immediately
+            updateSeaDisplay();
+            
+            // Flavor: different merchant fleet description hint
+            if (goingToSouthern) {
+                setTimeout(() => {
+                    showToast("New islands and ancient ruins to explore here...");
+                }, 2200);
+            }
+        }
+        
+        // ==================== INITIALIZE ====================
+        function initializeGame() {
+            loadGame();
+            updateUI();
+            updateSeaDisplay();
+            
+            const chatBox = document.getElementById('chat-messages');
+            const initName = gameState.captainName || "Captain";
+            chatBox.innerHTML = `
+                <div class="chat-message"><span class="text-red-400">[Global]</span> <span class="text-[#d4af77]">Redbeard:</span> anyone up for a raid?</div>
+                <div class="chat-message"><span class="text-red-400">[Global]</span> <span class="text-[#d4af77]">${initName}:</span> I'm in!</div>
+            `;
+            
+            setInterval(() => {
+                document.querySelectorAll('.sea-ship').forEach(ship => {
+                    ship.style.transitionDuration = '900ms';
+                    ship.style.transform = `translateY(${Math.random() * 2.5 - 1.2}px)`;
+                    setTimeout(() => { if (ship) ship.style.transform = 'translateY(0)'; }, 900);
+                });
+            }, 4800);
+            
+            setInterval(saveGame, 30000);
+            
+            // Show intro modal on first visit
+            if (!localStorage.getItem('pirateIntroShown')) {
+                setTimeout(() => {
+                    showIntroModal();
+                }, 600);
+            } else {
+                setTimeout(() => {
+                    showToast(`Welcome back, Captain ${gameState.captainName}.`);
+                }, 1200);
+            }
+            
+            console.log('%c[Pirate Legends] Game initialized - Starting from level 2 with low resources.', 'color:#d4af77');
+        }
+
+        window.onload = initializeGame;
+    </script>
+</body>
+</html>
